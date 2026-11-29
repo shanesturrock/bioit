@@ -6,7 +6,7 @@
 
 Inside `${HOME}/bioit/apps/augustus/SPEC` there is a script called `build`. This just requires the version number and will download, compile, install and create the modulefile for you. Execute it as follows:
 
-    ${HOME}/bioit/apps/augustus/SPEC/build 3.4.0
+    ${HOME}/bioit/apps/augustus/SPEC/build 3.6.0
 
 When that completes check that the new version is available using:
 
@@ -14,7 +14,7 @@ When that completes check that the new version is available using:
 
 If that shows as being there you can test it works with:
 
-    module load augustus/3.4.0
+    module load augustus/3.6.0
     which augustus
     augusutus
 
@@ -32,7 +32,7 @@ Add a module file in `/opt/bioit/modulefiles/augustus/` for this version by copy
     #
     #  augustus module for use with 'environment-modules' package:
     #
-    prepend-path  PATH         /opt/bioit/augustus/3.4.0/bin:/opt/bioit/augustus/3.4.0/scripts
+    prepend-path  PATH         /opt/bioit/augustus/3.6.0/bin:/opt/bioit/augustus/3.6.0/scripts
 
 ## RPM
 

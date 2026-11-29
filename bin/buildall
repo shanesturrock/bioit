@@ -4,7 +4,7 @@
 # The versions are known to work.
 
 ${HOME}/bioit/apps/abyss/SPEC/build 2.3.10
-${HOME}/bioit/apps/augustus/SPEC/build 3.4.0
+${HOME}/bioit/apps/augustus/SPEC/build 3.6.0
 ${HOME}/bioit/apps/bamtools/SPEC/build 2.5.3
 ${HOME}/bioit/apps/bbmap/SPEC/build 40.05
 ${HOME}/bioit/apps/bcftools/SPEC/build 1.25
