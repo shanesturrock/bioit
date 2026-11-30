@@ -27,7 +27,7 @@ ${HOME}/bioit/apps/htslib/SPEC/build 1.25
 ${HOME}/bioit/apps/igv/SPEC/build 2.19.9
 ${HOME}/bioit/apps/longstitch/SPEC/build 1.0.5
 ${HOME}/bioit/apps/mafft/SPEC/build 7.525
-${HOME}/bioit/apps/medaka/SPEC/build 2.2.2
+${HOME}/bioit/apps/medaka/SPEC/build 2.3.0
 ${HOME}/bioit/apps/minimap2/SPEC/build 2.31
 ${HOME}/bioit/apps/multiqc/SPEC/build 1.35
 ${HOME}/bioit/apps/nanoplot/SPEC/build 1.48.0
