@@ -14,7 +14,7 @@ You should also create that file with `mkdir ~/tmp` for the build user. Other us
 
 Run the setup command
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
 Run these two scripts which will create the directories and then build the packages:
 

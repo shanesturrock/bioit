@@ -21,6 +21,7 @@ fi
 VERSION=$1
 BAMVER=2.5.3
 SAMVER=1.25
+LPSOLVER=5.5.2.14
 DATE=`date +"%d/%m/%Y %r"`
 echo "Building augustus ${VERSION} on ${DATE}"
 cd /opt/bioit/augustus/src
@@ -29,6 +30,23 @@ tar xvf augustus-${VERSION}.tar.gz
 #mv augustus augustus-${VERSION}
 cd augustus-${VERSION}
 make clean
+# modify location of LPSOLVE to fix build issues depending on it
+sed "s+#INCLUDE_PATH_LPSOLVE     := -I/usr/include/lpsolve+INCLUDE_PATH_LPSOLVE := -I/opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/include+" --in-place common.mk
+sed "s+#LIBRARY_PATH_LPSOLVE     := -L/usr/lib/lp_solve/ -Wl,-rpath,/usr/l ib/lp_solve/+LIBRARY_PATH_LPSOLVE := -L/opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/lib -Wl,-rpath,/opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/lib+" --in-place common.mk
+# Get lpsolve
+wget https://github.com/lp-solve/lp_solve/archive/refs/tags/${LPSOLVER}.tar.gz
+tar xvf ${LPSOLVER}.tar.gz
+cd lp_solve-${LPSOLVER}
+chmod +x ./lpsolve55/ccc ./lp_solve/ccc
+cd lpsolve55
+./ccc
+cd ../lp_solve
+./ccc
+cd ..
+mkdir -p /opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/include
+mkdir -p /opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/lib
+cp *.h /opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/include/
+cp lpsolve55/bin/ux64/liblpsolve55.* /opt/bioit/augustus/src/augustus-${VERSION}/lpsolve_install/lib
 # Grab bamtools dependency
 echo "Getting and installing bamtools dependency"
 wget https://github.com/pezmaster31/bamtools/archive/v${BAMVER}.tar.gz

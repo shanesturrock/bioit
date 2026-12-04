@@ -1,6 +1,6 @@
 # Installation
 
-## Install a minimal Rocky Linux 8 / Rocky Linux 9 environment
+## Install a minimal Rocky Linux 8, 9 or 10 environment
 
 After a minimal install you should install EPEL, compilers and a GUI since they will be needed for users. It is easier to follow along with these instructions if you ssh into the shell from a terminal on your local machine. By default, a minimal install will have the root login enabled but we'll disable this later.
 
@@ -16,7 +16,7 @@ After a minimal install you should install EPEL, compilers and a GUI since they 
     dnf -y update
     reboot
 
-### Rocky Linux 9
+### Rocky Linux 9/10
 
     dnf -y install epel-release
     /usr/bin/crb enable
@@ -33,7 +33,7 @@ X11 GUI won't start, but if you want it to run use this:
 
 To enable the login window you need gdm:
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
     dnf -y install gdm
 
@@ -41,7 +41,7 @@ Rebooting should bring up the chooser but do that later once the desktop is inst
 
 If the machine will mount NFS storage you need to install the following:
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
     dnf -y install nfs-utils
 
@@ -57,7 +57,7 @@ Install `wget` as this makes it much easier to download packages:
 
 You should not install EPEL `R-core or bowtie` on this system so do the following to remove it if it is already installed:
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
     dnf remove R-core
 
@@ -73,7 +73,7 @@ This will mean the `R-core` package from the BioIT repo will be installed once t
 
 ## Prevent kernel updates
 
-The machine will need a reboot any time a kernel update is applied. To avoid this add the following line to each section of the `Rocky-BaseOS.repo` file in `/etc/yum.repos.d`:
+The machine will need a reboot any time a kernel update is applied. To avoid this add the following line to each section of the `Rocky-BaseOS.repo` (Rocky 8 and 9) or `rocky.repo` (Rocky 10) file in `/etc/yum.repos.d`:
 
     exclude=kernel*
 
@@ -91,9 +91,13 @@ The rpmfusion repo is also good to have as many packages not included in the bas
 
     dnf -y localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-9.noarch.rpm
 
+### Rocky Linux 10
+
+    dnf -y localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm
+
 An example package would be ffmpeg which can be used to encode mp4 videos for some workflows. Install that with:
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
     dnf -y install ffmpeg
 
@@ -116,6 +120,10 @@ Do a `dnf clean all` and then do the following:
 
     dnf -y install git git-lfs ncurses-devel zlib-devel bzip2-devel xz-devel libcurl-devel openssl-devel environment-modules boost-devel cmake yum-plugin-changelog rpm-build screen htop btop root-tree-viewer root-physics libX11-devel libXt-devel postgresql-devel readline-devel libxml2-devel gsl-devel mariadb-devel java-devel cairo-devel libpng-devel libjpeg-devel mlocate texinfo texinfo-tex tex texlive-* ant boost-devel perl-Test-Base sparsehash-devel openmpi-devel sqlite-devel perl-GD perl-GDGraph parallel gnuplot tcl-devel tk-devel perl-Env cmake3 emacs-nox perl-Perl4-CoreLibs lapack-devel mpich-devel python3-devel python3-pip zeromq-devel ghc cifs-utils perl-Archive-Tar perl-PerlIO-gzip hdf5-devel python3-networkx gtk3-devel pigz python3-tkinter tcsh python3-Cython tmux nano python3-libs python3-setuptools libsodium-devel libgit2-devel lpsolve-devel suitesparse-devel mariadb-devel libsqlite3x-devel motif-devel motif ImageMagick-devel ImageMagick-c++-devel udunits2-devel proj-devel incron unixODBC-devel librsvg2-devel apptainer libtiff-devel perl-Test-Harness rsync jasper-devel selinux-policy-devel xterm python39 netcdf-devel setools-console glpk-devel yum-utils lftp mpfr-devel cargo pandoc perl-Sys-Hostname perl-FindBin s-nail python3.11 python3.11-pip aria2 libwebp-devel
 
+### Rocky Linux 10
+
+    dnf -y install git git-lfs ncurses-devel zlib-devel bzip2-devel xz-devel libcurl-devel openssl-devel environment-modules boost-devel cmake yum-plugin-changelog rpm-build screen htop btop root-tree-viewer root-physics libX11-devel libXt-devel postgresql-devel readline-devel libxml2-devel gsl-devel mariadb-devel java-devel cairo-devel libpng-devel libjpeg-devel texinfo texinfo-tex tex texlive-* ant boost-devel perl-Test-Base sparsehash-devel openmpi-devel sqlite-devel perl-GD perl-GDGraph parallel gnuplot tcl-devel tk-devel perl-Env cmake3 emacs-nox perl-Perl4-CoreLibs lapack-devel mpich-devel python3-devel python3-pip zeromq-devel ghc cifs-utils perl-Archive-Tar perl-PerlIO-gzip hdf5-devel python3-networkx gtk3-devel pigz python3-tkinter tcsh python3-Cython tmux nano python3-libs python3-setuptools libsodium-devel libgit2-devel suitesparse-devel mariadb-devel libsqlite3x-devel motif-devel motif ImageMagick-devel ImageMagick-c++-devel udunits2-devel proj-devel incron unixODBC-devel librsvg2-devel apptainer libtiff-devel perl-Test-Harness rsync jasper-devel selinux-policy-devel xterm netcdf-devel setools-console glpk-devel yum-utils lftp mpfr-devel cargo pandoc perl-Sys-Hostname perl-FindBin s-nail aria2 libwebp-devel
+
 ### Rocky Linux 8
 
 Packages necessary to run most old CentOS 7 binaries:
@@ -127,6 +135,8 @@ Packages necessary to run most old CentOS 7 binaries:
 Packages necessary to run Rocky 8 binaries:
 
     dnf -y install compat-openssl11 ncurses-compat-libs compat-libgfortran-48 readline7 libicu60
+
+### Container Support
 
 For containerised tools to work the following directory needs to exist in the root of the file system. If not you need to create it but only those that aren't already present.
 
@@ -207,7 +217,7 @@ Now that you have the build user setup to do sudo, you can use that for the rest
 
 This should get you a root shell.
 
-### Rocky Linux 8 and 9
+### Rocky Linux 8/9/10
 
     dnf -y install dnf-automatic
 
@@ -238,6 +248,10 @@ You can replace `x2goserver` with `xrdp` to use Microsoft Remote Desktop.
 You can replace `x2goserver` with `xrdp` to use Microsoft Remote Desktop.
 
 Since users are connecting remotely and assuming there are no local connections, the screensaver should be removed as this gets rid of the lock screen menu item which has caught some users out as we have no passwords:
+
+### Rocky Linux 10
+
+To be solved based on https://forums.rockylinux.org/t/rocky-10-easy-mode-mate-desktop-spin/19677
 
 ### Rocky Linux 8 and 9
 
