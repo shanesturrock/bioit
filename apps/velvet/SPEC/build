@@ -28,6 +28,10 @@ cd velvet-${VERSION}
 # Tweak makefile
 sed 's+CATEGORIES?=2+CATEGORIES=99+g' --in-place Makefile
 sed 's+MAXKMERLENGTH?=31+MAXKMERLENGTH=255+g' --in-place Makefile
+# Fix compile issue on gcc14 and later by commenting out broken lines, code still works without them
+sed 's+file.gzFile = file.autoFile = NULL;+// file.gzFile = file.autoFile = NULL;+' --in-place src/readSet.c
+sed 's+file1.gzFile = file1.autoFile = NULL;+// file1.gzFile = file1.autoFile = NULL;+' --in-place src/readSet.c
+sed 's+file2.gzFile = file2.autoFile = NULL;+// file.gzFile = file.autoFile = NULL;+' --in-place src/readSet.c
 make 'OPENMP=8'
 # Fix perl shebangs
 find . -type f -name '*.pl' | xargs sed 's=/usr/local/bin/perl=/usr/bin/perl=g' --in-place
