@@ -29,6 +29,8 @@ cd bedtools-${VERSION}
 sed "s#prefix ?= /usr/local#prefix ?= /opt/bioit/bedtools2/${VERSION}#g" --in-place /opt/bioit/bedtools2/src/bedtools-${VERSION}/Makefile
 make 
 make install
+# Need to copy htsutil binary so the test suite works
+cp /opt/bioit/bedtools2/src/bedtools-${VERSION}/test/htsutil ../tests
 echo "Writing modulefile"
 echo "#%Module 1.0
 #
