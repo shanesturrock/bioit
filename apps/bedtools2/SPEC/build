@@ -30,7 +30,7 @@ sed "s#prefix ?= /usr/local#prefix ?= /opt/bioit/bedtools2/${VERSION}#g" --in-pl
 make 
 make install
 # Need to copy htsutil binary so the test suite works
-cp /opt/bioit/bedtools2/src/bedtools-${VERSION}/test/htsutil ../tests
+cp /opt/bioit/bedtools2/src/bedtools-${VERSION}/test/htsutil $HOME/bioit/apps/bedtools2/tests
 echo "Writing modulefile"
 echo "#%Module 1.0
 #
