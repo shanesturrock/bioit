@@ -179,6 +179,8 @@ Now any machine on the local network should be able to access the server (assumi
 
 Having a nice banner about the machine can be done as follows:
 
+### Rocky Linux 8 and 9
+
     sudo dnf -y install neofetch figlet
     echo `hostname -s` | figlet > /etc/hostname-banner
     sudo echo -e "This server is the property of\nXXXX Ltd.\n\nAll access is monitored." >> /etc/hostname-banner
@@ -194,7 +196,26 @@ or for a gpu server:
 
 Finally create the motd.sh script in `/etc/profile.d`:
 
-     sudo echo '#!/bin/bash' > /etc/profile.d/motd.sh; sudo echo 'printf "\n"' >> /etc/profile.d/motd.sh ; sudo echo 'neofetch --config /etc/neofetch/neofetch.conf --ascii /etc/hostname-banner' >> /etc/profile.d/motd.sh
+    sudo echo '#!/bin/bash' > /etc/profile.d/motd.sh; sudo echo 'printf "\n"' >> /etc/profile.d/motd.sh ; sudo echo 'neofetch --config /etc/neofetch/neofetch.conf --ascii /etc/hostname-banner' >> /etc/profile.d/motd.sh
+
+Now when you log in you'll see a nice banner and updated stats on the machine.
+
+### Rocky Linux 10
+
+Neofetch is no longer supported so we need to use `fastfetch` instead.
+
+    sudo dnf -y install fastfetch figlet
+    echo `hostname -s` | figlet > /etc/hostname-banner
+    sudo echo -e "This server is the property of\nXXXX Ltd.\n\nAll access is monitored." >> /etc/hostname-banner
+    sudo mkdir /etc/fastfetch
+
+Copy the reference fastfetch config into place:
+
+    sudo cp /home/build/bioit/bin/fastfetch.jsonc /etc/fastfetch/fastfetch.jsonc
+
+Finally create the motd.sh script in `/etc/profile.d`:
+
+    sudo echo '#!/bin/bash' > /etc/profile.d/motd.sh; sudo echo 'printf "\n"' >> /etc/profile.d/motd.sh ; sudo echo 'fastfetch --config /etc/fastfetch/fastfetch.jsonc --file /etc/hostname-banner --logo-color-1 \#AAAAAA' >> /etc/profile.d/motd.sh
 
 Now when you log in you'll see a nice banner and updated stats on the machine.
 
