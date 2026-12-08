@@ -4,8 +4,6 @@ The storage array needs to be configured.
 
 Install the `sg3_utils` and `multipath` packages:
 
-### Rocky Linux 8/9/10
-
     dnf -y install sg3_utils device-mapper-multipath
 
 Run the following command:
@@ -57,8 +55,6 @@ In our case, the file system showed up as `/dev/mapper/mpatha` so we should crea
 Now we can edit the `/etc/fstab` and add the following line:
 
     LABEL=RAID /raid xfs defaults,discard,prjquota 0 0
-
-### Rocky Linux 8/9/10
 
 You need to run the following to reload the fstab changes:
 

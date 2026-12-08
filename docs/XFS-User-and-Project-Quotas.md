@@ -8,8 +8,6 @@ Example setting user quotas on home:
 
 Edit entry in `/etc/fstab`:
 
-### Rocky Linux 8/9/10
-
     /dev/mapper/rl-home     /home                   xfs     defaults,usrquota,grpquota,prjquota        0 0
 
 Note the last two numbers may differ from this, just make the changes after defaults to add the quota support.
@@ -24,8 +22,6 @@ Future reboots will mount the storage correctly, this is just to avoid having to
 ## Test the quotas
 
 Test that the quotas are applied, if you're not seeing this reboot the machine:
-
-### Rocky Linux 8/9/10
 
     xfs_quota -x -c "state" /home
     User quota state on /home (/dev/mapper/rl-home)
@@ -59,8 +55,6 @@ Test that the quotas are applied, if you're not seeing this reboot the machine:
 This shows that the quotas are enabled for users, groups and projects.
 
 Report quota for users, groups and projects:
-
-### Rocky Linux 8/9/10
 
     xfs_quota -x -c "report -h -ugp" /home
     User quota on /home (/dev/mapper/rl-home)
