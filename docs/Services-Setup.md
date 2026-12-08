@@ -10,13 +10,11 @@ Download the installer:
 
 ### Rocky Linux 8
 
-    wget https://download2.rstudio.org/server/rhel8/x86_64/rstudio-server-rhel-2026.10.1-239-x86_64.rpm
+    wget https://download2.rstudio.org/server/rhel8/x86_64/rstudio-server-rhel-2026.11.1-204-x86_64.rpm
 
-### Rocky Linux 9
+### Rocky Linux 9 and 10
 
-    wget https://download2.rstudio.org/server/rhel9/x86_64/rstudio-server-rhel-2026.10.1-239-x86_64.rpm
-
-### Rocky Linux 8 and 9
+    wget https://download2.rstudio.org/server/rhel9/x86_64/rstudio-server-rhel-2026.11.1-204-x86_64.rpm
 
 You need to specify where R is by doing the following before installing the rstudio server package:
 
@@ -26,9 +24,9 @@ You need to specify where R is by doing the following before installing the rstu
 Paste the following into the rserver.conf file you're creating (changing the version of R as necessary):
 
     # Location of R
-    rsession-which-r=/opt/bioit/R-core/4.6.1/bin/R
+    rsession-which-r=/opt/bioit/R-core/4.6.2/bin/R
     # R library path
-    rsession-ld-library-path=/opt/bioit/R-core/4.6.1/lib64/R/lib
+    rsession-ld-library-path=/opt/bioit/R-core/4.6.2/lib64/R/lib
     # Only listen localhost
     www-address=localhost
     # Connection port
@@ -38,7 +36,7 @@ Note that this will cause the server to only listen to localhost and port 9797. 
 
 Install the server:
 
-    sudo yum install rstudio-server-rhel-2026.10.1-239-x86_64.rpm
+    sudo yum install rstudio-server-rhel-2026.11.1-204-x86_64.rpm
 
 For better performance you should edit the `/etc/rstudio/rsession.conf` file and add the following:
 
@@ -104,7 +102,7 @@ Now try and log in and it will let you but audit.log will contain the informatio
 
 At this point, SELinux should allow JupyterHub access to authentication and will continue to work.
 
-## Jupyter Remote Desktop
+## Jupyter Remote Desktop (not for Rocky 10)
 
 It might be useful to have a remote desktop solution inside Jupyterhub. Assuming the Mate Desktop is already installed as per the installation page and X2Go config, you can do the following to add a launcher inside JupyterHub as the build user:
 
