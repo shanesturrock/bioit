@@ -28,13 +28,13 @@ mv v${VERSION}.tar.gz cutadapt-${VERSION}.tar.gz
 tar xvf cutadapt-${VERSION}.tar.gz
 # Actual install is done from pip in venv
 mkdir -p /opt/bioit/cutadapt/${VERSION}
-# Handle differences between Rocky and CentOS
-if [ $(cat /etc/redhat-release | grep -ci "rocky") -eq 1 ]; then
-  # Rocky Linux
+# Handle differences between Rocky versions
+if [ $(cat /etc/redhat-release | grep -ci "Rocky Linux release 8") -eq 1 ]; then
+  # Rocky Linux 8 defaults to python3.6 so need to specify 3.9
   /usr/bin/python3.9 -m venv /opt/bioit/cutadapt/${VERSION}/venv
 else
-  # CentOS Linux
-  /opt/rh/rh-python38/root/usr/bin/python -m venv /opt/bioit/cutadapt/${VERSION}/venv
+  # Rocky Linux 9 (python 3.9) and 10 (python 3.12)
+  /usr/bin/python3 -m venv /opt/bioit/cutadapt/${VERSION}/venv
 fi
 # Need to upgrade pip for install to work
 /opt/bioit/cutadapt/${VERSION}/venv/bin/pip3 install --upgrade pip

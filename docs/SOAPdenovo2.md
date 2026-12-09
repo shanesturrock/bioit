@@ -2,6 +2,8 @@
 
 [http://soap.genomics.org.cn/soapdenovo.html](http://soap.genomics.org.cn/soapdenovo.html)
 
+No longer being updated and doesn't build with newer compilers so this is just historical now.
+
 ## Automatic Build
 
 Inside `${HOME}/bioit/apps/SOAPdenovo2/SPEC` there is a script called `build`. This just requires the version number and will download, compile, install and create the modulefile for you. Execute it as follows:
